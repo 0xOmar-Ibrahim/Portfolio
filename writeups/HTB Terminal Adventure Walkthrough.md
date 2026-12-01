@@ -91,12 +91,8 @@ curl -s -X POST http://<TARGET_IP>/api/monitor \
 
 ### Step 3 — Get the Flag
 
-**Response:**
-```json
-{
-    "message": "HTB{REDACTED}"
-}
-```
+The `/api/monitor` response returns the flag in its `message` field. I don't publish flag
+values here — run it against your own instance to capture it.
 
 ---
 

@@ -81,6 +81,9 @@ $ ls
 $ cat flag.txt
 ```
 
+The flag file sits in the directory you land in after `cd ..`. I don't publish flag values
+here — capture your own.
+
 ---
 
 ## Root Cause
@@ -105,5 +108,4 @@ $ cat flag.txt
 
 > ReactOOPS exploits CVE-2025-55182, a critical RCE in Next.js Server Actions. Using the React2Shell toolkit, we obtained an interactive shell on the target, traversed the filesystem with `cd ..`, and read the flag.
 
-**Tool:** [React2Shell by xalgord](https://github.com/xalgord/React2Shell)  
-**Flag:** `HTB{REDACTED}`
+**Tool:** [React2Shell by xalgord](https://github.com/xalgord/React2Shell)

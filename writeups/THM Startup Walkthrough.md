@@ -8,6 +8,8 @@ tags: [Linux, FTP, Reverse Shell, PCAP, Privilege Escalation, Cron]
 
 # TryHackMe: Startup
 
+🔗 **Room:** [Startup on TryHackMe](https://tryhackme.com/room/startup)
+
 **Startup** is an easy Linux room. The path to root is a clean chain of small mistakes:
 anonymous FTP with a writable directory that the web server also serves, a packet capture
 left on disk with a plaintext password in it, and a scheduled script that a low-privilege
@@ -96,8 +98,8 @@ ls -la /incidents   # suspicious.pcapng
 ```
 
 `recipe.txt` quietly answers one of the room's questions &mdash; *what is the secret spicy
-soup recipe?* <span class="spoiler">love</span>. The packet capture in `incidents/` is the
-real prize.
+soup recipe?* It's a single word sitting in the file; read it yourself. The packet capture
+in `incidents/` is the real prize.
 
 There's no easy way to read the `.pcapng` in a dumb shell, so base64 it out:
 
@@ -110,21 +112,18 @@ base64 -d encoded.b64 > suspicious.pcapng
 ```
 
 Open it in Wireshark and follow the TCP stream. The capture records an FTP session, and FTP
-sends credentials in the clear — out comes **lennie**'s password:
-
-```
-c4ntg3t3n0ughsp1c3
-```
+sends credentials in the clear — so **lennie**'s password drops straight out of the stream.
+I don't publish creds here; recover it yourself from the capture.
 
 ## User
 
 ```bash
 ssh lennie@$IP
-# password: c4ntg3t3n0ughsp1c3
+# password: the one recovered from the capture above
 cat user.txt
 ```
 
-That prints the user flag &mdash; blurred here, go capture your own: <span class="spoiler">THM{redacted}</span>
+That prints the user flag &mdash; go capture your own. I don't publish flags here.
 
 `~/Documents` holds more flavour text. One note is telling: *"delete incident logs"* — they
 knew about the capture and never cleaned it up.
@@ -164,7 +163,7 @@ gets a shell as **root**:
 cat /root/root.txt
 ```
 
-And there's the root flag, blurred the same way: <span class="spoiler">THM{redacted}</span>
+And there's the root flag &mdash; same deal, capture your own.
 
 ## How to fix it
 
