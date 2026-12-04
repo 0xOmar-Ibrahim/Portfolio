@@ -4,8 +4,8 @@ Each `.md` file in this folder is one writeup on the site.
 
 ## Add a writeup
 
-1. Copy `_template.md` to a new name, for example `htb-machine-name.md`. The name becomes the link:
-   `#writeups/htb-machine-name`.
+1. Create a new `.md` file, for example `HTB Machine Name Walkthrough.md`. The file name becomes the link:
+   `writeup.html?p=htb-machine-name-walkthrough`.
 2. Fill in the lines between the two `---` lines at the top, then write the body in Markdown.
 3. Put screenshots in `writeups/images/` and link them as `images/your-file.png`.
 4. Commit and push. The deploy builds the list for you.
