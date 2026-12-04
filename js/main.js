@@ -31,7 +31,7 @@ function playBoot() {
   try { sessionStorage.setItem('booted', '1'); } catch (e) { /* storage blocked */ }
   const log = $('#boot-log');
   const addr = $('#boot-addr');
-  const lines = ['POWER GOOD', 'CLOCK LOCKED', 'MAP 0x00-0xA0 OK', 'SECURE BOOT: ME'];
+  const lines = ['POWER GOOD', 'CLOCK LOCKED', 'MAP 0x00-0xB0 OK', 'SECURE BOOT: ME'];
   const counter = { v: 0 };
   return new Promise((resolve) => {
     gsap.timeline({ onComplete: () => { boot.remove(); document.documentElement.classList.remove('js-boot'); } })
@@ -246,7 +246,7 @@ function initChrome() {
     const y = scrollY;
     bar.classList.toggle('is-solid', y > 40);
     const max = document.documentElement.scrollHeight - innerHeight;
-    pc.textContent = '0x' + Math.round((y / Math.max(max, 1)) * 160).toString(16).toUpperCase().padStart(2, '0');
+    pc.textContent = '0x' + Math.round((y / Math.max(max, 1)) * 176).toString(16).toUpperCase().padStart(2, '0');
     if (!reducedMotion && !document.body.classList.contains('locked')) {
       const hide = y > last + 4 && y > innerHeight * 0.8;
       const show = y < last - 4 || y < 80;

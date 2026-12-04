@@ -549,3 +549,21 @@ dialog::backdrop { background: rgba(10, 3, 12, .72); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js .hero__line, .js [data-hero-rise] { visibility: visible; animation: none; }
 }
+
+/* 0x80 Channel */
+.channel__grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+@media (min-width: 900px) { .channel__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } }
+.channel__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 0 0 1.2rem; font: 800 clamp(2.2rem, 5vw, 4rem)/1 var(--display); font-variation-settings: "wdth" 80; text-transform: uppercase; }
+.channel__name [lang="ar"] { font: 700 .6em/1.2 var(--body); text-transform: none; color: var(--enig); }
+.channel__lead { max-width: 46ch; margin: 0 0 1.5rem; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.channel__rules { display: grid; gap: .65rem; margin: 0 0 2rem; padding: 0; list-style: none; color: var(--dim); }
+.channel__rules li { position: relative; padding-left: 1.5rem; }
+.channel__rules li::before { content: ""; position: absolute; left: 0; top: .72em; width: .8rem; height: 1px; background: var(--enig); }
+.channel__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.channel__card { display: block; width: 100%; max-width: 340px; justify-self: center; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); transition: border-color .3s, transform .4s var(--ease); }
+.channel__card:hover, .channel__card:focus-visible { border-color: var(--enig); transform: translateY(-4px); }
+.channel__card img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.channel__meta { display: grid; gap: .55rem; padding: 1rem 1.1rem 1.15rem; border-top: 1px solid var(--line); }
+.channel__tag { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--enig); }
+.channel__title { font: 600 1rem/1.5 var(--body); text-align: right; }
+.channel__go { display: inline-flex; align-items: center; gap: .4em; font-weight: 600; }

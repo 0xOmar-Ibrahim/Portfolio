@@ -27,18 +27,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Martian+Mono:wdth,wght@75..112.5,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="style.css?v=3.6">
   <link rel="icon" href="assets/images/ico.png" sizes="any">
 
-  <script src="js/boot.js?v=3.5"></script>
+  <script src="js/boot.js?v=3.6"></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/SplitText.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="projects-data.js?v=3.5" defer></script>
-  <script src="certificates-data.js?v=3.5" defer></script>
-  <script src="writeups-data.js?v=3.5" defer></script>
-  <script type="module" src="js/main.js?v=3.5"></script>
+  <script src="projects-data.js?v=3.6" defer></script>
+  <script src="certificates-data.js?v=3.6" defer></script>
+  <script src="writeups-data.js?v=3.6" defer></script>
+  <script type="module" src="js/main.js?v=3.6"></script>
 </head>
 
 <body>
@@ -98,9 +98,10 @@
     <a href="#record"><b>0x50</b><i>Record</i></a>
     <a href="#arsenal"><b>0x60</b><i>Arsenal</i></a>
     <a href="#writeups"><b>0x70</b><i>Writeups</i></a>
-    <a href="#training"><b>0x80</b><i>Training</i></a>
-    <a href="#credentials"><b>0x90</b><i>Credentials</i></a>
-    <a href="#contact"><b>0xA0</b><i>Contact</i></a>
+    <a href="#channel"><b>0x80</b><i>Channel</i></a>
+    <a href="#training"><b>0x90</b><i>Training</i></a>
+    <a href="#credentials"><b>0xA0</b><i>Credentials</i></a>
+    <a href="#contact"><b>0xB0</b><i>Contact</i></a>
   </nav>
 
   <main>
@@ -157,6 +158,7 @@
             <p>I found and responsibly disclosed a critical <strong>IDOR on a live production website</strong> that exposed national IDs, names and photos, and I recently audited my own older code the same way.</p>
             <p>My method covers the full lifecycle: reconnaissance, web enumeration, vulnerability validation, CVE analysis with tools like Metasploit and OpenVAS, then remediation advice a team can act on.</p>
             <p>I also build security tooling and write low-level software in C and x86-64 assembly, which feeds my reverse-engineering work and the way I read a target from the bytes up.</p>
+            <p>And I teach what I learn: <a href="#channel"><strong>HisnByte</strong></a> is my Arabic-first channel that shows how an attacker sees a system, then how to fix it.</p>
           </div>
         </div>
       </div>
@@ -395,10 +397,44 @@
       <noscript><p>Reading the writeups needs JavaScript. All writeups are on the <a href="writeups.html">writeups page</a>.</p></noscript>
     </section>
 
-    <!-- 0x80 TRAINING -->
-    <section class="sec training" id="training" data-theme="mask">
+    <!-- 0x80 CHANNEL -->
+    <section class="sec channel" id="channel" data-theme="mask">
       <header class="chead">
         <span class="addr">0x80</span>
+        <h2 data-split>Channel</h2>
+        <p class="chead__note">I teach what I test. HisnByte is my Arabic-first offensive-security channel.</p>
+      </header>
+
+      <div class="channel__grid">
+        <div class="channel__intro" data-reveal>
+          <p class="channel__name">HisnByte <span lang="ar" dir="rtl">حصن بايت</span></p>
+          <p class="channel__lead">Short videos in Egyptian Arabic that show how an attacker sees a system &mdash; and then how to fix it. Security made clear for Arabic-speaking students, developers and junior pentesters.</p>
+          <ul class="channel__rules">
+            <li>Every attack ends with the fix.</li>
+            <li>Demos only in my own lab, intentionally vulnerable apps or retired machines &mdash; never a live target.</li>
+            <li>Technical terms stay in English, so viewers learn the words they will use at work.</li>
+          </ul>
+          <div class="channel__actions">
+            <a class="btn btn--gold" href="https://www.youtube.com/@HisnByte" target="_blank" rel="noopener"><svg class="ico"><use href="#i-yt"/></svg><span>Watch on YouTube</span></a>
+            <a class="btn btn--line" href="https://www.instagram.com/hisnbyte/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg><span>Follow on Instagram</span></a>
+          </div>
+        </div>
+
+        <a class="channel__card" href="https://www.youtube.com/shorts/idWu72ur1ug" target="_blank" rel="noopener" data-reveal>
+          <img src="assets/channel/hisnbyte-path-traversal.webp" width="540" height="960" alt="HisnByte Short: a staircase of folders showing how ../ climbs from images/ up to the server root" loading="lazy">
+          <span class="channel__meta">
+            <span class="mono channel__tag">Featured Short &middot; Path Traversal</span>
+            <span class="channel__title" lang="ar" dir="rtl">نقطتين وسلاش <bdi dir="ltr">../</bdi> ممكن يوصّلوا المهاجم لملفات السيرفر السرية</span>
+            <span class="channel__go">Watch the Short <svg class="ico"><use href="#i-ne"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 0x90 TRAINING -->
+    <section class="sec training" id="training" data-theme="mask">
+      <header class="chead">
+        <span class="addr">0x90</span>
         <h2 data-split>Training</h2>
         <p class="chead__note">Academic background.</p>
       </header>
@@ -419,10 +455,10 @@
       </div>
     </section>
 
-    <!-- 0x90 CREDENTIALS -->
+    <!-- 0xA0 CREDENTIALS -->
     <section class="sec paper credentials" id="credentials" data-theme="paper" data-panel>
       <header class="chead">
-        <span class="addr">0x90</span>
+        <span class="addr">0xA0</span>
         <h2 data-split>Credentials</h2>
         <p class="chead__note">Each one opens the original certificate as a PDF.</p>
       </header>
@@ -430,9 +466,9 @@
       <ul class="certs" id="certs"></ul>
     </section>
 
-    <!-- 0xA0 CONTACT -->
+    <!-- 0xB0 CONTACT -->
     <section class="contact" id="contact" data-theme="signal">
-      <p class="mono contact__addr">0xA0 &middot; Contact</p>
+      <p class="mono contact__addr">0xB0 &middot; Contact</p>
       <h2 class="contact__big" data-stretch>Send me a&nbsp;scope.</h2>
       <p class="contact__lede">Hiring for a pentest or offensive security role, or have a system that needs testing? Reach out directly.</p>
 
@@ -471,9 +507,10 @@
       <a href="#record"><b>0x50</b>Record</a>
       <a href="#arsenal"><b>0x60</b>Arsenal</a>
       <a href="#writeups"><b>0x70</b>Writeups</a>
-      <a href="#training"><b>0x80</b>Training</a>
-      <a href="#credentials"><b>0x90</b>Credentials</a>
-      <a href="#contact"><b>0xA0</b>Contact</a>
+      <a href="#channel"><b>0x80</b>Channel</a>
+      <a href="#training"><b>0x90</b>Training</a>
+      <a href="#credentials"><b>0xA0</b>Credentials</a>
+      <a href="#contact"><b>0xB0</b>Contact</a>
     </nav>
   </dialog>
 
