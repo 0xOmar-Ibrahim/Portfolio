@@ -55,6 +55,59 @@ var PROJECTS_DATA = [
     "securityAngle": "Most of my offensive practice happens here: recon, exploitation and privilege escalation against live targets, under time pressure."
   },
   {
+    "id": "vantage",
+    "title": "Vantage — Scope-Enforcing Bug Bounty Orchestrator",
+    "subtitle": "recon → rank → hunt → validate → report, with authorization enforced in code",
+    "affiliation": "Self-Employed",
+    "affiliationName": "Open-source project",
+    "featured": true,
+    "badge": "Offensive Tooling / Python",
+    "image": "",
+    "photos": [],
+    "videoUrl": "",
+    "github": "https://github.com/0xOmar-Ibrahim/Vantage",
+    "tags": [
+      "Python 3.12",
+      "asyncio",
+      "SQLite",
+      "YAML",
+      "pytest",
+      "Ruff",
+      "subfinder",
+      "dnsx",
+      "httpx",
+      "Bug Bounty",
+      "Recon"
+    ],
+    "date": "2026",
+    "role": "Creator & Maintainer",
+    "summary": "A command-line tool that runs a full bug bounty methodology over authorized targets: recon, attack-surface ranking, safe detection, a seven-question pre-submission gate, and redacted, CVSS-aligned reports. Nothing is probed unless it is on the program's explicit allowlist. 225 passing tests.",
+    "fullDescription": "Vantage turns my hunting methodology into repeatable code. A YAML profile per program records the authorization and the in-scope and out-of-scope assets; a profile without either is rejected. Recon discovers subdomains, resolves them and probes HTTP, using ProjectDiscovery's subfinder, dnsx and httpx when installed and falling back to crt.sh, the standard resolver and its own HTTP client when they are not. Assets are scored and routed to the vulnerability classes they are likely to have, then safe, GET-only detectors look for open redirects, permissive CORS, exposed admin interfaces and reflected input. Every candidate must pass a seven-question gate before it can be reported, and evidence is scrubbed of tokens, cookies, keys and emails automatically. State lives in SQLite, so a later run reports only what is new. It runs phase by phase or end to end with one command: vantage run.",
+    "securityAngle": "Built so the tool itself can't go out of scope: every request passes one scope-checked, rate-limited choke point, and nothing reaches a report without passing a seven-question gate.",
+    "highlights": [
+      "Enforced scope in code: host globs, exact IPs and CIDR ranges, where the denylist always wins and an empty allowlist denies everything.",
+      "Routed every hunt request through a single scope-gated, per-program rate-limited fetch, so no detector can talk to an unapproved host on its own.",
+      "Wrote a seven-question gate — in scope, accepted impact, reproducible, evidence clean, evidence present, severity set, not a duplicate — that blocks any finding that fails.",
+      "Redacted JWTs, Authorization and Cookie headers, bearer tokens, AWS keys, private keys, password fields and emails from captured evidence automatically.",
+      "Kept detection safe: GET-only requests with non-resolving .invalid canaries, no exploitation payloads.",
+      "Persisted runs, assets and findings in SQLite for cross-run diffs, so each report flags only what is new.",
+      "Covered the code with 225 tests — unit, CLI, a live local HTTP server, full-pipeline integration and concurrency — and a clean Ruff lint."
+    ],
+    "attackPlan": [
+      "Redirect scope escape: fetch() checks scope on the first URL only and follows redirects by default, so an in-scope host that answers 302 to an out-of-scope host would still receive a GET. The fix is to re-check scope on every hop, or follow redirects manually.",
+      "DNS-based escape: scope is matched on hostnames, so an in-scope name that resolves to an internal address (127.0.0.1, 169.254.169.254) is still probed. Resolve first and refuse private and link-local ranges.",
+      "Profile trust: a shared or downloaded program YAML can widen scope with a broad glob such as *.com; profiles should be reviewed like code before a run.",
+      "Redaction gaps: the scrubber is pattern-based, so secrets in unexpected shapes (custom header names, base64 blobs) can slip into evidence; test it with a corpus of real-looking tokens."
+    ],
+    "architecture": {
+      "core": "scope.py (authorization gate), gate.py (seven-question gate), engine.py (async scheduler and rate limiter), store.py (SQLite), redaction.py.",
+      "recon": "subfinder → dnsx → httpx when installed; native fallbacks: crt.sh, socket resolution and a built-in HTTP prober with tech fingerprinting.",
+      "rank": "Scores each asset against 11 vulnerability classes defined as data in knowledge/techniques.yml.",
+      "hunt": "Detection-only detectors for open redirect, CORS misconfiguration, exposed admin interfaces and reflected input.",
+      "reports": "Markdown or JSON with CVSS-aligned scores, numbered reproduction steps, redacted evidence and cross-run diffs."
+    }
+  },
+  {
     "id": "ordova",
     "title": "Ordova — Code Complexity Analyzer",
     "subtitle": "Reads your code's Big-O, then runs it in a sandbox to check — six languages, a VS Code extension and an API",
