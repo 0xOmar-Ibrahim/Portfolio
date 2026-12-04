@@ -50,7 +50,9 @@ ${g('Jun 2025     ')}  Diploma, Embedded Systems &amp; AI, MICA (Giza)
   contact: () => `${g('email   ')} <a href="mailto:omarforsec@gmail.com">omarforsec@gmail.com</a>
 ${g('phone   ')} REMOVED / REMOVED
 ${g('github  ')} ${link('https://github.com/0xOmar-Ibrahim')}
-${g('linkedin')} ${link('https://www.linkedin.com/in/0x4fmar')}`,
+${g('linkedin')} ${link('https://www.linkedin.com/in/0x4fmar')}
+${g('youtube ')} ${link('https://www.youtube.com/@HisnByte')}  ${d('HisnByte: Arabic offensive-security Shorts')}
+${g('insta   ')} ${link('https://www.instagram.com/hisnbyte/')}`,
   nmap: (args) => `${d('# No packets sent. This only "scans" the portfolio you are reading.')}
 Nmap scan report for ${esc(args[0] || 'portfolio.local')}
 PORT      STATE  SERVICE
