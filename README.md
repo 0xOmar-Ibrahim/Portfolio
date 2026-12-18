@@ -7,7 +7,6 @@ skills and credentials. It is a static site with no build framework, deployed to
 
 ## What's on it
 
-- **Findings**: a responsibly disclosed IDOR that exposed personal data on a production website.
 - **Projects**: security-focused case studies, each with the threat model and how it was tested.
 - **Write-ups**: TryHackMe and Hack The Box walkthroughs, each on its own reader page.
 - **Arsenal, training and credentials**: tools, courses and certificates.

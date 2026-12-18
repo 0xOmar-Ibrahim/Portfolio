@@ -24,7 +24,6 @@ const COMMANDS = {
   },
   whoami: () => `${w('OMAR IBRAHIM')}  Junior Penetration Tester &amp; Ethical Hacker
 Giza, Egypt. Open to pentest and offensive security roles.
-Found and disclosed a critical production IDOR exposing PII
 HTB Skilled (Lvl 33, 14,310 XP) / TryHackMe top 7% / #9 global Hawaii Cyber CTF / #4 solo IEEE CTF
 3rd nationally in Egypt, Embedded Systems &amp; AI`,
   ctf: () => `${g('HACK THE BOX')}     Skilled, Level 33, 14,310 XP, 753.2 XP/week, 19 active weeks, 6 badges
@@ -41,8 +40,7 @@ ${g('TOOLS     ')} Metasploit, OpenVAS, Burp Suite, Nmap, Wireshark, Gobuster, S
 ${g('SYSTEMS   ')} Linux (Kali, Parrot), Windows &amp; Win32, Docker &amp; gVisor sandboxing, Git &amp; GitHub Actions`,
   projects: () => window.PROJECTS_DATA.map((p, i) => `${d(String(i + 1).padStart(2, '0'))} ${g(esc(p.id.padEnd(28)))}${esc(p.title)}`).join('\n') + `\n\n${d("Type 'open <id>', e.g. open morse-code-x86")}`,
   findings: () => (window.WRITEUPS_DATA || []).filter((x) => !x.draft).map((x) => `${g(esc(x.id.padEnd(20)))}${esc(x.title)}`).join('\n') + `\n\n${d("Type 'open <id>', e.g. open self-audit")}`,
-  exp: () => `${g('Aug 2026 - Sep 2026')}  Penetration Testing &amp; AppSec Trainee, NTI
-${g('Feb 2025           ')}  Independent web security research, critical IDOR disclosed`,
+  exp: () => `${g('Aug 2026 - Sep 2026')}  Penetration Testing &amp; AppSec Trainee, NTI`,
   edu: () => `${g('Expected 2029')}  BSc Information Technology, New Cairo Technological University
 ${g('Jun 2025     ')}  Diploma, Embedded Systems &amp; AI, MICA (Giza)
                ${w('Ranked 3rd nationally across Egypt')}`,

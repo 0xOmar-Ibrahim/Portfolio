@@ -33,37 +33,6 @@
 
 var WRITEUPS_DATA = [
   {
-    id: "production-idor",
-    type: "Responsible disclosure",
-    title: "Critical IDOR on a live production website",
-    date: "Feb 2025",
-    summary: "In February 2025 I found a critical Insecure Direct Object Reference on a production site that exposed personally identifiable information, including national ID numbers, names and photos. I proved it and reported it through responsible disclosure.",
-    tags: ["IDOR", "PII Exposure", "Broken Access Control", "Manual Testing", "Responsible Disclosure"],
-    sections: [
-      {
-        heading: "What I found",
-        text: [
-          "By manipulating an object identifier in a request, I could reach personal data belonging to other users, including national ID numbers, names and photos. That is why I rated it critical: this data identifies real people and cannot be changed the way a password can.",
-        ],
-      },
-      {
-        heading: "What I did about it",
-        list: [
-          "Proved the flaw and its impact.",
-          "Wrote an assessment report with reproduction steps, impact analysis and specific remediation guidance.",
-          "Reported it following responsible disclosure practices.",
-          "The work started and finished in February 2025.",
-        ],
-      },
-      {
-        heading: "Why there are no more details",
-        text: [
-          "The target and the technical specifics stay private. That is part of disclosing responsibly. I'm happy to talk through the method in an interview.",
-        ],
-      },
-    ],
-  },
-  {
     id: "self-audit",
     type: "Code audit",
     title: "I audited my own projects and found real bugs",
