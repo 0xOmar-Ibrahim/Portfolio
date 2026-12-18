@@ -22,7 +22,7 @@ const COMMANDS = {
     ];
     return rows.map(([c, t]) => `  ${g(esc(c.padEnd(13)))}${t}`).join('\n');
   },
-  whoami: () => `${w('OMAR IBRAHIM')}  Penetration Tester &amp; Ethical Hacker
+  whoami: () => `${w('OMAR IBRAHIM')}  Junior Penetration Tester &amp; Ethical Hacker
 Giza, Egypt. Open to pentest and offensive security roles.
 Found and disclosed a critical production IDOR exposing PII
 HTB Skilled (Lvl 33, 14,310 XP) / TryHackMe top 7% / #9 global Hawaii Cyber CTF / #4 solo IEEE CTF
@@ -48,7 +48,6 @@ ${g('Jun 2025     ')}  Diploma, Embedded Systems &amp; AI, MICA (Giza)
                ${w('Ranked 3rd nationally across Egypt')}`,
   certs: () => window.CERTIFICATES_DATA.filter((c) => !c.hidden).map((c) => `${g(esc(c.date.padEnd(9)))}${link(c.fileUrl, c.title)} ${d(esc(c.issuer))}`).join('\n'),
   contact: () => `${g('email   ')} <a href="mailto:omarforsec@gmail.com">omarforsec@gmail.com</a>
-${g('phone   ')} REMOVED / REMOVED
 ${g('github  ')} ${link('https://github.com/0xOmar-Ibrahim')}
 ${g('linkedin')} ${link('https://www.linkedin.com/in/0x4fmar')}
 ${g('youtube ')} ${link('https://www.youtube.com/@HisnByte')}  ${d('HisnByte: Arabic offensive-security Shorts')}
